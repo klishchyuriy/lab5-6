@@ -3,76 +3,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лабораторна робота №5–6. Завдання 1</title>
+  <title>ЛР 5–6. Завдання 1: мови і студенти</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f4f6f9;
-      color: #222;
-    }
-    header {
-      background: #2c3e50;
-      color: #fff;
-      padding: 18px 24px;
-    }
-    header h1 { margin: 0; font-size: 22px; }
-    header p { margin: 6px 0 0; font-size: 14px; opacity: .8; }
-    nav.top { background: #34495e; padding: 10px 24px; }
-    nav.top a { color: #fff; margin-right: 18px; text-decoration: none; font-size: 14px; }
-    nav.top a:hover { text-decoration: underline; }
-    main { max-width: 760px; margin: 30px auto; padding: 0 20px; }
-    .links { margin-bottom: 16px; }
-    .links a {
-      display: inline-block;
-      margin-right: 12px;
-      padding: 10px 22px;
-      background: #2980b9;
-      color: #fff;
-      text-decoration: none;
-      border-radius: 6px;
-      font-size: 16px;
-    }
-    .links a:hover { background: #1f6391; }
-    .links a.active { background: #16a085; }
+    .links { display: flex; gap: 14px; margin-bottom: 28px; }
+
+    /* Жовтий блок у вигляді стікера */
     #content {
+      position: relative;
+      max-width: 620px;
+      min-height: 260px;
+      padding: 34px 36px 30px;
       background: yellow;
-      min-height: 220px;
-      padding: 20px 26px;
-      border: 2px solid #d4c600;
-      border-radius: 6px;
-      font-size: 17px;
+      background: var(--note);
+      border-radius: 2px 2px 18px 2px;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, .06), 6px 10px 0 rgba(29, 63, 154, .12);
+      transform: rotate(-0.6deg);
     }
-    #content h2 { margin-top: 0; font-size: 20px; }
-    #content ol { margin: 0; padding-left: 24px; line-height: 1.7; }
-    .hint { color: #555; font-style: italic; }
-    .error { color: #b00020; font-weight: bold; }
-    footer { text-align: center; color: #888; font-size: 13px; margin: 30px 0; }
+    /* Шматок скотчу зверху */
+    #content::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      width: 110px;
+      height: 26px;
+      margin-left: -55px;
+      background: rgba(255, 255, 255, .55);
+      border: 1px solid rgba(0, 0, 0, .06);
+      transform: rotate(2deg);
+    }
+    #content h2 {
+      margin: 0 0 18px;
+      font-family: "Unbounded", "Golos Text", sans-serif;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+    #content ol {
+      margin: 0;
+      padding-left: 30px;
+      columns: 2;
+      column-gap: 40px;
+      font-size: 19px;
+      line-height: 1.8;
+    }
+    #content li { break-inside: avoid; animation: pop .3s both; }
+    #content li::marker { color: var(--ink); font-weight: 600; }
+    @keyframes pop { from { opacity: 0; transform: translateY(6px); } }
+
+    @media (max-width: 600px) {
+      #content { padding: 28px 22px; }
+      #content ol { columns: 1; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Лабораторна робота №5–6. Завдання 1</h1>
-    <p>Завантаження даних у форматі JSON з текстових файлів без перезавантаження сторінки (AJAX)</p>
-  </header>
-  <nav class="top">
-    <a href="index.html">Завдання 1: мови і студенти</a>
-    <a href="weather.html">Завдання 2: погода (fetch + OpenWeatherMap)</a>
-  </nav>
+  <div class="sheet">
+    <header class="top">
+      <div class="course"><b>Лабораторна робота №5–6</b> з Web-технологій</div>
+      <nav class="tabs">
+        <a href="index.html" aria-current="page">Завдання 1</a>
+        <a href="weather.html">Завдання 2</a>
+      </nav>
+    </header>
 
-  <main>
-    <div class="links">
-      <a href="1.txt" id="link-lang" data-file="1.txt">мови</a>
-      <a href="2.txt" id="link-students" data-file="2.txt">студенти</a>
-    </div>
+    <main>
+      <h1>Мови і студенти</h1>
+      <p class="lead">Натисніть посилання, і список завантажиться з файла у жовтий блок без перезавантаження сторінки.</p>
 
-    <div id="content">
-      <p class="hint">Натисніть на посилання «мови» або «студенти», щоб завантажити список у цей блок.</p>
-    </div>
-  </main>
+      <div class="links">
+        <a href="1.txt" class="btn" id="link-lang" data-file="1.txt">мови</a>
+        <a href="2.txt" class="btn" id="link-students" data-file="2.txt">студенти</a>
+      </div>
 
-  <footer>Кліщ Юрій, група ІА-401, КНЕУ, 2026</footer>
+      <div id="content" aria-live="polite">
+        <p class="hint">Тут з'явиться список з файла 1.txt або 2.txt.</p>
+      </div>
+    </main>
+
+    <footer>Кліщ Юрій, група ІА-401, КНЕУ, 2026</footer>
+  </div>
 
   <script>
     // Блок жовтого кольору, куди виводимо дані
@@ -90,7 +103,7 @@
             const data = JSON.parse(xhr.responseText); // розбираємо JSON
             render(data);
           } catch (e) {
-            content.innerHTML = '<p class="error">Помилка: файл ' + fileName + ' містить некоректний JSON.</p>';
+            content.innerHTML = '<p class="error">Файл ' + fileName + ' містить некоректний JSON.</p>';
           }
         } else {
           content.innerHTML = '<p class="error">Не вдалося завантажити ' + fileName + ' (код ' + xhr.status + ').</p>';
@@ -105,9 +118,10 @@
       const h2 = document.createElement('h2');
       h2.textContent = data.title;
       const ol = document.createElement('ol');
-      data.items.forEach(function (item) {
+      data.items.forEach(function (item, i) {
         const li = document.createElement('li');
         li.textContent = item;
+        li.style.animationDelay = (i * 35) + 'ms'; // пункти з'являються по черзі
         ol.appendChild(li);
       });
       content.appendChild(h2);
