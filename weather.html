@@ -3,86 +3,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лабораторна робота №5–6. Завдання 2: Погода</title>
+  <title>ЛР 5–6. Завдання 2: погода</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f4f6f9;
-      color: #222;
-    }
-    header { background: #2c3e50; color: #fff; padding: 18px 24px; }
-    header h1 { margin: 0; font-size: 22px; }
-    header p { margin: 6px 0 0; font-size: 14px; opacity: .8; }
-    nav.top { background: #34495e; padding: 10px 24px; }
-    nav.top a { color: #fff; margin-right: 18px; text-decoration: none; font-size: 14px; }
-    nav.top a:hover { text-decoration: underline; }
-    main { max-width: 760px; margin: 30px auto; padding: 0 20px; }
-    .controls { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .controls { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; max-width: 620px; }
     #city {
       flex: 1;
-      min-width: 200px;
-      padding: 10px 12px;
-      font-size: 16px;
-      border: 1px solid #aab;
-      border-radius: 6px;
-    }
-    #getWeather {
-      padding: 10px 24px;
-      font-size: 16px;
-      background: #2980b9;
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-    #getWeather:hover { background: #1f6391; }
-    #getWeather:disabled { background: #8aa9c0; cursor: wait; }
-    #weather {
+      min-width: 220px;
+      padding: 10px 14px;
+      border: 2px solid var(--text);
+      border-radius: 10px;
       background: #fff;
-      border: 1px solid #d5dbe3;
-      border-radius: 8px;
-      min-height: 200px;
-      padding: 22px 26px;
-      font-size: 17px;
+      font: 500 17px/1.2 "Golos Text", system-ui, sans-serif;
+      color: var(--text);
     }
-    #weather h2 { margin: 0 0 4px; font-size: 24px; }
-    .desc { display: flex; align-items: center; color: #555; margin-bottom: 12px; text-transform: capitalize; }
-    .desc img { width: 60px; height: 60px; }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .card { background: #eef4fa; border-radius: 6px; padding: 14px; text-align: center; }
-    .card .label { font-size: 14px; color: #555; }
-    .card .value { font-size: 26px; font-weight: bold; margin-top: 6px; }
-    .time { margin-top: 14px; font-size: 13px; color: #777; }
-    .hint { color: #555; font-style: italic; }
-    .error { color: #b00020; font-weight: bold; }
-    footer { text-align: center; color: #888; font-size: 13px; margin: 30px 0; }
-    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+
+    /* Блок з погодою */
+    #weather {
+      max-width: 620px;
+      min-height: 220px;
+      padding: 28px 32px;
+      background: #fff;
+      border: 2px solid var(--text);
+      border-radius: 16px;
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .place { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .place h2 { margin: 0; font-size: 22px; font-weight: 600; }
+    .place img { width: 64px; height: 64px; margin: -10px -8px -10px 0; }
+    .desc { margin: 2px 0 0; color: var(--muted); }
+    .desc::first-letter { text-transform: uppercase; }
+    .readings {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 16px;
+      margin: 18px 0 0;
+    }
+    .readings .main { grid-column: 1 / -1; padding-bottom: 16px; margin-bottom: 8px; border-bottom: 2px dashed var(--grid); }
+    .readings dt { font-size: 14px; color: var(--muted); }
+    .readings dd { margin: 2px 0 0; font-size: 24px; font-weight: 600; }
+    .readings dd.temp {
+      font-family: "Unbounded", "Golos Text", sans-serif;
+      font-weight: 700;
+      font-size: clamp(64px, 14vw, 104px);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+    }
+    .temp small { font-size: .38em; letter-spacing: 0; vertical-align: .9em; margin-left: 4px; }
+    .time { margin: 18px 0 0; font-size: 13px; color: var(--muted); }
+
+    @media (max-width: 520px) {
+      #weather { padding: 22px 20px; }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Лабораторна робота №5–6. Завдання 2</h1>
-    <p>Отримання даних про погоду з API OpenWeatherMap за допомогою fetch</p>
-  </header>
-  <nav class="top">
-    <a href="index.html">Завдання 1: мови і студенти</a>
-    <a href="weather.html">Завдання 2: погода (fetch + OpenWeatherMap)</a>
-  </nav>
+  <div class="sheet">
+    <header class="top">
+      <div class="course"><b>Лабораторна робота №5–6</b> з Web-технологій</div>
+      <nav class="tabs">
+        <a href="index.html">Завдання 1</a>
+        <a href="weather.html" aria-current="page">Завдання 2</a>
+      </nav>
+    </header>
 
-  <main>
-    <div class="controls">
-      <input type="text" id="city" value="London" placeholder="Назва міста латиницею, напр. Kyiv">
-      <button id="getWeather">Показати погоду</button>
-    </div>
+    <main>
+      <h1>Погода зараз</h1>
+      <p class="lead">Дані беруться з API OpenWeatherMap за допомогою fetch. Впишіть місто латиницею або залиште Лондон.</p>
 
-    <div id="weather">
-      <p class="hint">Натисніть кнопку «Показати погоду», щоб отримати поточні дані.</p>
-    </div>
-  </main>
+      <div class="controls">
+        <input type="text" id="city" value="London" placeholder="Напр. Kyiv" aria-label="Місто">
+        <button class="btn" id="getWeather">Показати погоду</button>
+      </div>
 
-  <footer>Кліщ Юрій, група ІА-401, КНЕУ, 2026</footer>
+      <div id="weather" aria-live="polite">
+        <p class="hint">Натисніть «Показати погоду», щоб отримати температуру, вологість і швидкість вітру.</p>
+      </div>
+    </main>
+
+    <footer>Кліщ Юрій, група ІА-401, КНЕУ, 2026</footer>
+  </div>
 
   <script src="weather.js"></script>
 </body>
