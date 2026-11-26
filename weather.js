@@ -1,5 +1,5 @@
 // Ключ API, отриманий в особистому кабінеті OpenWeatherMap
-const API_KEY = 'YOUR_API_KEY';
+const API_KEY = 'a1214633bb74c2bfa68b5e2c0ad2c893';
 
 const button = document.getElementById('getWeather');
 const cityInput = document.getElementById('city');
