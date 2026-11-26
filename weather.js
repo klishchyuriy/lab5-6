@@ -16,6 +16,12 @@ async function getWeather(city) {
   const response = await fetch(url);
   const data = await response.json(); // 2. Розбираємо відповідь як JSON
 
+  if (response.status === 404) {
+    throw new Error('Місто «' + city + '» не знайдено. Перевірте назву, вона має бути латиницею.');
+  }
+  if (response.status === 401) {
+    throw new Error('API відхилив ключ (401). Новий ключ OpenWeatherMap активується до кількох годин.');
+  }
   if (!response.ok) {
     throw new Error(data.message || ('HTTP ' + response.status));
   }
@@ -32,26 +38,19 @@ function showWeather(data) {
   const time = new Date(data.dt * 1000).toLocaleString('uk-UA');
 
   weatherDiv.innerHTML = `
-    <h2>${data.name}, ${data.sys.country}</h2>
-    <div class="desc">
-      <img src="https://openweathermap.org/img/wn/${icon}@2x.png" alt="${description}">
-      <span>${description}</span>
+    <div class="place">
+      <div>
+        <h2>${data.name}, ${data.sys.country}</h2>
+        <p class="desc">${description}</p>
+      </div>
+      <img src="https://openweathermap.org/img/wn/${icon}@2x.png" alt="">
     </div>
-    <div class="grid">
-      <div class="card">
-        <div class="label">Температура</div>
-        <div class="value">${temperature} °C</div>
-      </div>
-      <div class="card">
-        <div class="label">Вологість</div>
-        <div class="value">${humidity} %</div>
-      </div>
-      <div class="card">
-        <div class="label">Швидкість вітру</div>
-        <div class="value">${windSpeed} м/с</div>
-      </div>
-    </div>
-    <div class="time">Дані оновлено: ${time}</div>
+    <dl class="readings">
+      <div class="main"><dt>Температура</dt><dd class="temp">${temperature}<small>°C</small></dd></div>
+      <div><dt>Вологість</dt><dd>${humidity} %</dd></div>
+      <div><dt>Швидкість вітру</dt><dd>${windSpeed} м/с</dd></div>
+    </dl>
+    <p class="time">Дані оновлено: ${time}</p>
   `;
 }
 
@@ -64,7 +63,7 @@ button.addEventListener('click', async () => {
     const data = await getWeather(city);
     showWeather(data);
   } catch (error) {
-    weatherDiv.innerHTML = '<p class="error">Помилка: ' + error.message + '</p>';
+    weatherDiv.innerHTML = '<p class="error">' + error.message + '</p>';
   } finally {
     button.disabled = false;
   }
