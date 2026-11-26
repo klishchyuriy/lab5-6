@@ -1,0 +1,4 @@
+{
+  "title": "Мови програмування",
+  "items": ["JavaScript", "Python", "Java", "C#", "C++", "Swift", "Kotlin", "Go", "PHP", "TypeScript"]
+}
